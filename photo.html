@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Photography Portfolio — Xelver</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="favicon.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root{
+            --bg:#071019;
+            --panel:#0f1720;
+            --muted:#9aa7b0;
+            --accent:#ff73f3;
+            --glass: rgba(255,255,255,0.03);
+            --radius:14px;
+            --max-w:1100px;
+        }
+        /* Reset-ish */
+        *,*::before,*::after{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background:
+                radial-gradient(1200px 600px at 10% 10%, rgba(255,115,243,0.02), transparent 8%),
+                radial-gradient(1200px 600px at 90% 90%, rgba(0,204,255,0.02), transparent 8%),
+                var(--bg);
+            color:#e6f0f4;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            line-height:1.45;
+            padding-bottom:48px;
+        }
+
+        .wrap{max-width:var(--max-w);margin:0 auto;padding:20px;}
+
+/* Header */
+        header{
+            position:sticky;top:0;z-index:40;
+            backdrop-filter: blur(6px);
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border-bottom:1px solid rgba(255,255,255,0.03);
+        }
+        .nav{
+            display:flex;align-items:center;justify-content:space-between;
+            gap:20px;padding:12px 0;
+        }
+        .logo{
+            font-weight:800;letter-spacing:1px;color:#fff;text-decoration:none;font-size:1.35rem;
+        }
+        nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+        nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:6px 8px;border-radius:8px;transition:all .15s}
+        nav a:hover{color:#fff;background:var(--glass)}
+        .accent{color:var(--accent);font-weight:700}
+
+/* Hero */
+        .hero{
+            margin:24px 0 28px;
+            padding:36px;
+            border-radius:20px;
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            display:flex;flex-direction:column;gap:12px;
+            box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+        }
+        .hero h1{margin:0;font-size:1.9rem;letter-spacing:-0.5px}
+        .hero p{margin:0;color:var(--muted)}
+
+/* Gallery grid */
+        .gallery{
+            display:grid;
+            grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+            gap:18px;
+            align-items:start;
+        }
+        .card{
+            background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+            border:1px solid rgba(255,255,255,0.03);
+            border-radius:var(--radius);
+            overflow:hidden;
+            transition:transform .22s ease, box-shadow .22s ease;
+            display:flex;flex-direction:column;
+        }
+        .card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 18px 40px rgba(2,6,23,0.6);
+        }
+        .card .media{
+            width:100%;height:200px;display:block;object-fit:cover;background:#0b0f14;
+        }
+        .card .body{
+            padding:14px 14px 18px;flex:1;display:flex;flex-direction:column;gap:8px;
+        }
+        .card h3{margin:0;font-size:1.05rem;color:#fff}
+        .card p{margin:0;color:var(--muted);font-size:0.95rem}
+        .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
+        .btn{
+            padding:8px 10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);
+            text-decoration:none;font-weight:600;font-size:0.9rem;transition:all .12s;
+        }
+        .btn:hover{background:rgba(255,255,255,0.02);color:#fff}
+        .tag{font-size:0.82rem;color:var(--accent);font-weight:700}
+
+/* Footer */
+        footer{
+            margin-top:34px;padding:22px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+            border:1px solid rgba(255,255,255,0.03);
+            text-align:center;color:var(--muted);
+        }
+        .social{display:inline-flex;gap:12px;margin-top:8px}
+        .social a{color:var(--muted);font-size:1.1rem}
+        .social a:hover{color:#fff}
+
+/* Responsive tweaks */
+        @media (max-width:720px){
+            .hero{padding:20px}
+            .card .media{height:180px}
+            .nav{gap:12px}
+            nav ul{display:none} /* keep nav simple on small screens */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="wrap nav">
+            <a class="logo" href="index.html">Xelver</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html#welcome">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#projects">Projects</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="hero" aria-labelledby="hero-title">
+            <h1 id="hero-title">Photography Portfolio</h1>
+            <p>yapapapapapapapaa ENJOY MY PHOTOS.</p>
+        </section>
+
+        <section class="gallery" aria-label="Gallery">
+            <article class="card">
+                <img class="media" src="https://placehold.co/800x600?text=Photo+1" alt="Photo 1" loading="lazy">
+                <div class="body">
+                    <h3>Placeholder — Landscape</h3>
+                    <p class="desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Light and composition focused.</p>
+                    <div class="meta">
+                        <span class="tag">Landscape</span>
+                        <a class="btn" href="https://placehold.co/1600x1200?text=Photo+1" target="_blank" rel="noopener">View</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card">
+                <img class="media" src="https://placehold.co/800x600?text=Photo+2" alt="Photo 2" loading="lazy">
+                <div class="body">
+                    <h3>Placeholder — Portrait</h3>
+                    <p class="desc">Pellentesque a mi facilisis lacus ultrices placerat. Soft tones, shallow depth of field.</p>
+                    <div class="meta">
+                        <span class="tag">Portrait</span>
+                        <a class="btn" href="https://placehold.co/1600x1200?text=Photo+2" target="_blank" rel="noopener">View</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card">
+                <img class="media" src="https://placehold.co/800x600?text=Photo+3" alt="Photo 3" loading="lazy">
+                <div class="body">
+                    <h3>Placeholder — Urban</h3>
+                    <p class="desc">Proin tincidunt metus a est sollicitudin molestie. Strong geometry and contrast.</p>
+                    <div class="meta">
+                        <span class="tag">Urban</span>
+                        <a class="btn" href="https://placehold.co/1600x1200?text=Photo+3" target="_blank" rel="noopener">View</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card">
+                <img class="media" src="https://placehold.co/800x600?text=Photo+4" alt="Photo 4" loading="lazy">
+                <div class="body">
+                    <h3>Placeholder — Nature</h3>
+                    <p class="desc">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vibrant colors and detail.</p>
+                    <div class="meta">
+                        <span class="tag">Nature</span>
+                        <a class="btn" href="https://placehold.co/1600x1200?text=Photo+4" target="_blank" rel="noopener">View</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card">
+                <img class="media" src="https://placehold.co/800x600?text=Photo+5" alt="Photo 5" loading="lazy">
+                <div class="body">
+                    <h3>Placeholder — Abstract</h3>
+                    <p class="desc">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Creative angles and forms.</p>
+                    <div class="meta">
+                        <span class="tag">Abstract</span>
+                        <a class="btn" href="https://placehold.co/1600x1200?text=Photo+5" target="_blank" rel="noopener">View</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card">
+                <img class="media" src="https://placehold.co/800x600?text=Photo+6" alt="Photo 6" loading="lazy">
+                <div class="body">
+                    <h3>Placeholder — Wildlife</h3>
+                    <p class="desc">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Capturing animals in their natural habitat.</p>
+                    <div class="meta"> 
+                        <span class="tag">Wildlife</span>
+                        <a class="btn" href="https://placehold.co/1600x1200?text=Photo+6" target="_blank" rel="noopener">View</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Add / duplicate cards as needed -->
+        </section>
+    </main>
+    <!-- Just for giggles: a tiny surprise button that pops a toast and emoji "confetti" -->
+    <div id="giggle" aria-hidden="false">
+        <button class="giggle-btn" aria-label="Make it giggle">silly mcgee</button>
+        <div class="giggle-toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <style>
+        .giggle-btn{
+            position:fixed;
+            right:18px;
+            bottom:88px;
+            z-index:60;
+            background:linear-gradient(180deg,#ff73f3,#a14be0);
+            color:#071019;
+            border:none;
+            padding:10px 12px;
+            border-radius:999px;
+            box-shadow:0 8px 24px rgba(6,8,20,0.45);
+            font-weight:700;
+            cursor:pointer;
+            display:inline-flex;
+            gap:8px;
+            align-items:center;
+        }
+        .giggle-btn:active{transform:translateY(1px) scale(.995)}
+        .giggle-toast{
+            position:fixed;
+            right:18px;
+            bottom:140px;
+            z-index:60;
+            min-width:160px;
+            max-width:260px;
+            padding:10px 12px;
+            border-radius:12px;
+            background:rgba(0,0,0,0.6);
+            color:#eaffff;
+            font-weight:600;
+            text-align:center;
+            opacity:0;
+            transform:translateY(6px);
+            transition:opacity .28s ease, transform .28s ease;
+            pointer-events:none;
+        }
+
+        /* confetti pieces */
+        .confetti{
+            position:fixed;
+            font-size:18px;
+            pointer-events:none;
+            z-index:59;
+            will-change:transform,opacity;
+            animation:confetti-fall 1200ms cubic-bezier(.2,.8,.2,1) forwards;
+        }
+        @keyframes confetti-fall{
+            0%{transform:translateY(0) rotate(0) scale(1); opacity:1}
+            70%{opacity:1}
+            100%{transform:translateY(-160px) rotate(520deg) scale(.9); opacity:0}
+        }
+    </style>
+
+    <script>
+    (function(){
+        const btn = document.querySelector('.giggle-btn');
+        const toast = document.querySelector('.giggle-toast');
+        const messages = [
+            "got ya nose!",
+            "Ai can NEVER be better than you! 🤖❌",
+            "yayayayayaaa! you got this one it super rare!!!",
+            "clickety click click! you found me!",
+            "All systems: silly.",
+            "is this button secret enough? 🕵️‍♂️",
+            "VScode keeps suggesting I add emojis... 🤡",
+            "do I let vsCode pick my messages? 🤔",
+            "funny thing is im probably the only one who will ever see this lol",
+            "the other rare message is broken :( this one is the actual rare one!",
+            "no this is the real rare one! 🎉",
+            "error 404: message not found",
+            "you found the silly button! 😂",
+            "its obvious what text is automated and what isnt lol",
+            "im just here to make you smile :)",
+            "if you see that smile message i only left it so the ai didnt suggest it again lol",
+            "top secret silly button activated! 🤫",
+            "there is only 18 messages in rotation lol",
+            "i should probably add more huh?",
+            "i wonder how many times people will click this... 🤨",
+            "this is getting out of hand - ai",
+            "this is the last one its 22 messages now lol",
+        ];
+        const emojis = ['🎉','✨','💥','🦄','🌈','🫧','🥳'];
+
+        function showToast(text){
+            toast.textContent = text;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateY(0)';
+            clearTimeout(toast._t);
+            toast._t = setTimeout(()=> {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(6px)';
+            }, 1400);
+        }
+
+        function spawnConfetti(count=10){
+            for(let i=0;i<count;i++){
+                const el = document.createElement('div');
+                el.className = 'confetti';
+                el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+                // random start position near button
+                const right = 18 + Math.random()*80;
+                const bottom = 88 + Math.random()*28;
+                el.style.right = right + 'px';
+                el.style.bottom = bottom + 'px';
+                // random size & delay
+                el.style.fontSize = (12 + Math.random()*18) + 'px';
+                el.style.opacity = '0';
+                document.body.appendChild(el);
+                // small stagger
+                requestAnimationFrame(()=> {
+                    el.style.opacity = '1';
+                });
+                setTimeout(()=> el.remove(), 1400 + Math.random()*300);
+            }
+        }
+
+        btn.addEventListener('click', ()=>{
+            const msg = messages[Math.floor(Math.random()*messages.length)];
+            showToast(msg);
+            spawnConfetti(12);
+        });
+    })();
+    </script>
+    <footer>
+        <div class="wrap">
+            <div>&copy; 2025 Xelver</div>
+            <div class="social" aria-hidden="false">
+                <a href="https://x.com/fleu_dev" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="realinstagram.html" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

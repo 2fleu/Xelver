@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Minimalistic Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+
+<body>
+    <!-- Desktop Navigation -->
+    <nav class="navbar desktop-nav" id="navbar">
+        <a href="#welcome">Home</a>
+        <a href="#about">About</a>
+        <a href="photo.html">Photography</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    
+    <nav class="mobile-nav" id="mobile-navbar">
+        <div class="hamburger" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="mobile-menu">
+            <a href="#welcome">Home</a>
+            <a href="#about">About</a>
+            <a href="photo.html">Photography</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section id="welcome" class="welcome-panel">
+            <h1>Welcome!</h1>
+            <p>
+                I'm fleu, a passionate developer.<br>
+                I enjoy coding even if it looks like shit sometimes.
+            </p>
+        </section>
+
+        <section id="about" class="about-panel">
+            <h2>About Me</h2>
+            <p>
+                I specialize in web development and photography.<br>
+                My goal is to create beautiful and functional digital experiences.
+            </p>
+        </section>
+
+        <section id="projects" class="projects-panel">
+            <h2>Projects</h2>
+            <div class="project-item">
+                <h3><a class="purple-link" href="https://alverum.space/">Alverum</a></h3>
+                <p>A website for messing around.</p>
+            </div>
+            <div class="project-item">
+                <h3><a href="#">plank</a></h3>
+                <p>blank.</p>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-panel">
+            <h2>Contact Me</h2>
+            <p>
+                Feel free to reach out via email or social media!
+            </p>
+            <p>Email: <a href="mailto:contact@xelver.xyz">contact@xelver.xyz</a></p>
+            <p>Twitter: <a href="https://x.com/fleu_dev" target="_blank">@fleu_dev</a></p>
+            <p>GitHub: <a href="https://github.com/2fleu" target="_blank">github.com/2fleu</a></p>
+            <p>Instagram: <a href="realinstagram.html" target="_blank">TotallyRealGram™</a></p>
+        </section>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            document.querySelector('.mobile-menu').classList.toggle('show');
+        }
+
+        // Smooth scroll on nav click for internal anchors only
+        document.querySelectorAll('.navbar a').forEach(link => {
+            link.addEventListener('click', e => {
+                const href = link.getAttribute('href');
+                // Only handle fragment identifiers (internal page anchors)
+                if (href && href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+                // For other links (e.g. photo.html) allow normal navigation
+            });
+        });
+    </script>
+</body>
+
+</html>

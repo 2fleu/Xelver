@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RealInstagram — Totally Legit™</title>
+    <style>
+        :root{
+            --bg:#0f0; --card:#000; --muted:#ff0; --accent:#ff00ff;
+            font-family: "Comic Sans MS", "Comic Sans", cursive, Arial, sans-serif;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0; padding:12px; background:repeating-linear-gradient(45deg,#0f1720 0 6px,#071019 6px 12px);
+            color:#fff; -webkit-font-smoothing:antialiased; display:flex; align-items:flex-start; justify-content:center;
+            animation: bgflash 6s linear infinite;
+        }
+        @keyframes bgflash{0%{filter:hue-rotate(0deg)}50%{filter:hue-rotate(120deg)}100%{filter:hue-rotate(0deg)}}
+
+        .app{
+            width:100%; max-width:1100px; display:grid; grid-template-columns:320px 1fr; gap:20px;
+            transform: rotate(-0.5deg);
+        }
+
+        /* intentionally ugly / loud styles */
+        .profile{
+            background:linear-gradient(45deg,#111,#222); border-radius:6px; padding:18px; box-shadow:0 8px 30px rgba(0,0,0,0.9);
+            border:4px dashed var(--accent);
+        }
+        .avatar{
+            width:86px; height:86px; border-radius:4px; background:repeating-linear-gradient(45deg,#3b82f6 0 6px,#7c3aed 6px 12px);
+            display:flex; align-items:center; justify-content:center; font-weight:900; font-size:28px; color:black;
+            margin-bottom:14px; text-shadow: none;
+        }
+        .name{font-size:20px; font-weight:900; color:var(--accent); text-transform:uppercase}
+        .meta{color:var(--muted); font-size:13px; margin-bottom:12px}
+        .counts{display:flex; gap:12px; margin-bottom:12px}
+        .count{background:#111;padding:8px 10px; border-radius:6px; font-size:13px; border:2px solid var(--accent)}
+        .upload {display:flex; gap:8px; margin-top:8px}
+        .btn{
+            appearance:none; border:0; padding:10px 12px; background:linear-gradient(90deg,#ff1493,#ff8c00);
+            color:black; border-radius:4px; cursor:pointer; font-weight:900; font-size:13px;
+        }
+        .btn.secondary{background:transparent; border:2px dashed rgba(255,255,255,0.12); color:var(--muted)}
+        .drop{
+            margin-top:12px; padding:12px; border-radius:6px; background:rgba(255,255,255,0.02); color:var(--muted);
+            font-size:13px; border:3px dashed magenta; text-align:center; transform:skewX(-6deg);
+        }
+
+        .feed{
+            display:flex; flex-direction:column; gap:18px;
+        }
+        .toolbar{
+            display:flex; justify-content:space-between; align-items:center;
+        }
+        .search{
+            background:#111; padding:8px 12px; border-radius:999px; display:flex; gap:8px; align-items:center; width:50%;
+            border:3px solid lime;
+        }
+        .search input{background:transparent;border:0;color:inherit;outline:none;width:100%}
+        .grid{
+            display:grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap:12px;
+        }
+        .post{
+            background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent); border-radius:6px; overflow:hidden;
+            cursor:pointer; display:flex; flex-direction:column; min-height:160px; border:6px solid rgba(255,255,255,0.02);
+            filter: contrast(1.2) saturate(1.4);
+            transform-origin:center; transition: transform 250ms;
+        }
+        .post:hover{transform: rotate(2deg) scale(1.03)}
+        .img{
+            background-size:cover; background-position:center; padding-top:100%; position:relative; image-rendering: pixelated;
+            border-bottom:4px solid var(--accent);
+        }
+        .caption{padding:10px 12px; font-size:14px; color:var(--muted); flex:0 0 auto; font-weight:700}
+        .overlay{
+            position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:60;
+            background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.9));
+            padding:20px;
+        }
+        .overlay.open{display:flex}
+        .modal{
+            width:min(900px,98%); max-height:90vh; background:var(--card); border-radius:12px; overflow:hidden; display:flex;
+        }
+        .modal-left{flex:1; background:#040404; display:flex; align-items:center; justify-content:center}
+        .modal-left img{max-width:100%; max-height:90vh; display:block; filter: drop-shadow(0 12px 24px rgba(255,0,255,0.15))}
+        .modal-right{width:360px; padding:14px; display:flex; flex-direction:column; gap:8px}
+        .close{margin-left:auto; background:transparent; border:0; color:var(--muted); font-weight:700; cursor:pointer}
+        .meta-line{display:flex; gap:10px; align-items:center}
+        .small-avatar{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+        .comments{overflow:auto; padding-right:6px}
+        .comment{font-size:13px; margin:8px 0}
+        .time{color:var(--muted); font-size:12px; margin-top:auto}
+
+        input[type=file]{display:none}
+        .hint{font-size:12px;color:var(--muted)}
+        marquee{color:yellow;font-weight:900;margin-bottom:8px}
+        @media (max-width:880px){
+            .app{grid-template-columns:1fr}
+            .modal{flex-direction:column}
+            .modal-right{width:100%}
+        }
+    </style>
+</head>
+<body>
+    <marquee behavior="alternate">THIS IS TOTALLY LEGAL AND NOT AT ALL A RIPOFF</marquee>
+    <main class="app" id="app">
+        <aside class="profile" aria-label="Profile">
+            <div class="avatar" id="profileAvatar">U</div>
+            <div class="name" id="profileName">Very Real Person</div>
+            <div class="meta" id="profileBio">Welcome to the trashy version of an app. Everything is saved locally, promise.</div>
+            <div class="counts">
+                <div class="count" id="postsCount">0 posts</div>
+                <div class="count" id="followersCount">1337 followers</div>
+            </div>
+
+            <label class="drop" id="dropZone">
+                Drop pics here, or press the big button below to "upload to our servers" (we won't).
+                <button class="btn secondary" id="pickBtn">Choose files (because we asked)</button>
+                <input id="fileInput" type="file" accept="image/*" multiple />
+                <div class="hint">These files are definitely not sent anywhere. Definitely.</div>
+            </label>
+
+            <div style="display:flex;gap:8px;margin-top:12px">
+                <button class="btn" id="exportBtn">Download My Garbage</button>
+                <button class="btn secondary" id="importBtn">Throw JSON In</button>
+                <input type="file" id="importFile" accept="application/json" style="display:none" />
+            </div>
+        </aside>
+
+        <section class="feed" aria-label="Feed">
+            <div class="toolbar">
+                <div class="search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:0.9">
+                        <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <input id="searchInput" placeholder="Search? nah..." />
+                </div>
+                <div class="hint" id="status">Local trash only • no backup</div>
+            </div>
+
+            <div class="grid" id="grid"></div>
+        </section>
+    </main>
+
+    <div class="overlay" id="overlay" role="dialog" aria-hidden="true">
+        <div class="modal" role="document">
+            <div class="modal-left" id="modalImageWrap">
+                <img id="modalImage" alt="Post" src="" />
+            </div>
+            <div class="modal-right">
+                <div class="meta-line">
+                    <div class="small-avatar" id="modalAvatar">U</div>
+                    <div>
+                        <div style="font-weight:900" id="modalUser">You (probably)</div>
+                        <div style="font-size:12px;color:var(--muted)" id="modalTime">sometime</div>
+                    </div>
+                    <button class="close" id="closeModal">✕</button>
+                </div>
+                <div class="comments" id="modalCaption"></div>
+                <div class="time" id="modalExtra"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Joke variant: intentionally tacky & broken on purpose.
+        const key = 'local_gallery_posts_v1';
+        const grid = document.getElementById('grid');
+        const fileInput = document.getElementById('fileInput');
+        const pickBtn = document.getElementById('pickBtn');
+        const dropZone = document.getElementById('dropZone');
+        const postsCount = document.getElementById('postsCount');
+        const followersCount = document.getElementById('followersCount');
+        const profileName = document.getElementById('profileName');
+        const profileAvatar = document.getElementById('profileAvatar');
+        const exportBtn = document.getElementById('exportBtn');
+        const importBtn = document.getElementById('importBtn');
+        const importFile = document.getElementById('importFile');
+        const searchInput = document.getElementById('searchInput');
+
+        const overlay = document.getElementById('overlay');
+        const modalImage = document.getElementById('modalImage');
+        const modalCaption = document.getElementById('modalCaption');
+        const modalTime = document.getElementById('modalTime');
+        const modalUser = document.getElementById('modalUser');
+
+        const now = ()=> new Date().toISOString();
+
+        function loadPosts(){
+            try{
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : [];
+            }catch(e){
+                console.error(e);
+                return [];
+            }
+        }
+        function savePosts(posts){
+            try{
+                localStorage.setItem(key, JSON.stringify(posts));
+            }catch(e){
+                alert('LocalStorage is full or broken. Try again later, maybe.');
+            }
+        }
+
+        // Renders posts (intentionally silly layout)
+        function renderPosts(filter=''){
+            const posts = loadPosts().slice().reverse(); // newest first
+            grid.innerHTML = '';
+            let visible = 0;
+            posts.forEach((p, idx) => {
+                // SEARCH BROKEN ON PURPOSE: filter ignored
+                visible++;
+                const el = document.createElement('article');
+                el.className = 'post';
+                const img = document.createElement('div');
+                img.className = 'img';
+                img.style.backgroundImage = `url("${p.data}")`;
+                // add garish overlay text
+                const badge = document.createElement('div');
+                badge.style.position='absolute';
+                badge.style.left='8px';
+                badge.style.top='8px';
+                badge.style.padding='6px';
+                badge.style.background='rgba(255,0,255,0.8)';
+                badge.style.color='black';
+                badge.style.fontSize='12px';
+                badge.style.fontWeight='900';
+                badge.textContent = '100% ORIGINAL (maybe)';
+                img.appendChild(badge);
+                el.appendChild(img);
+                const cap = document.createElement('div');
+                cap.className = 'caption';
+                cap.textContent = p.caption ? p.caption : randomCaption();
+                el.appendChild(cap);
+                // map click to real index in storage
+                el.addEventListener('click', ()=> openModal(posts.length - 1 - idx));
+                grid.appendChild(el);
+            });
+            postsCount.textContent = `${loadPosts().length} posts`;
+            if (visible === 0){
+                grid.innerHTML = `<div style="padding:32px;color:var(--muted);grid-column:1/-1">No posts. Add something garbage.</div>`;
+            }
+        }
+
+        // modal
+        function openModal(index){
+            const posts = loadPosts();
+            const p = posts[index];
+            if (!p) return;
+            overlay.classList.add('open');
+            overlay.setAttribute('aria-hidden','false');
+            modalImage.src = p.data;
+            modalCaption.innerHTML = `<div style="font-weight:900">${profileName.textContent}</div><div class="comment">${p.caption || ''}</div><div style="font-size:12px;color:var(--muted);margin-top:8px">This was probably your best photo</div>`;
+            modalTime.textContent = new Date(p.time).toLocaleString();
+            modalUser.textContent = profileName.textContent;
+        }
+        document.getElementById('closeModal').addEventListener('click', ()=> {
+            overlay.classList.remove('open');
+            overlay.setAttribute('aria-hidden','true');
+        });
+        overlay.addEventListener('click', (e)=>{ if (e.target === overlay) overlay.classList.remove('open')});
+
+        // terrible captions pool
+        const captions = [
+            "lol i took this",
+            "not sponsored (yet)",
+            "uploading to myspace.exe",
+            "vibe check passed",
+            "photo credit: me",
+            "pixel art (not)",
+            "this is digital chaos"
+        ];
+        function randomCaption(){ return captions[Math.floor(Math.random()*captions.length)]; }
+
+        // file handling — we fake an "upload" process then save locally with a silly caption
+        function handleFiles(files){
+            const arr = Array.from(files).slice(0, 30);
+            if (!arr.length) return;
+            let posts = loadPosts();
+            let count = 0;
+            // show a fake upload modal using alert (deliberately low quality)
+            alert('Uploading to our definitely real servers... (jk it stays local)');
+            arr.forEach((file, i)=>{
+                if (!file.type.startsWith('image/')) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const data = ev.target.result;
+                    // prompt for caption but default to something dumb
+                    const caption = (prompt('Give this masterpiece a caption (optional):', randomCaption()) || randomCaption());
+                    // make caption intentionally bad (append nonsense)
+                    const badCaption = caption + ' • uploaded via TotallyRealGram™';
+                    posts.push({data, caption: badCaption, time: now()});
+                    savePosts(posts);
+                    renderPosts('');
+                    // fake follower gain
+                    followersCount.textContent = `${Math.max(69, Math.floor(Math.random()*5000))} followers`;
+                };
+                // intentional delay chaos
+                setTimeout(()=> reader.readAsDataURL(file), 200 * i);
+                count++;
+            });
+            // dramatic final alert
+            setTimeout(()=> alert(`Successfully uploaded ${count} item(s) into your browser. We will definitely not leak them.`), 800 + arr.length*200);
+        }
+
+        pickBtn.addEventListener('click', ()=> fileInput.click());
+        fileInput.addEventListener('change', e=> handleFiles(e.target.files));
+
+        ;['dragenter','dragover'].forEach(ev=> dropZone.addEventListener(ev, e=> { e.preventDefault(); dropZone.style.borderColor = 'magenta'; dropZone.style.transform='scale(1.02) rotate(-1deg)'; }));
+        ;['dragleave','drop'].forEach(ev=> dropZone.addEventListener(ev, e=> { e.preventDefault(); dropZone.style.borderColor = 'magenta'; dropZone.style.transform='none'; }));
+        dropZone.addEventListener('drop', e=> handleFiles(e.dataTransfer.files));
+
+        // Export / Import but with silly messages
+        exportBtn.addEventListener('click', ()=> {
+            const posts = loadPosts();
+            const blob = new Blob([JSON.stringify(posts, null, 2)], {type:'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'definitely-not-instagram.json'; document.body.appendChild(a); a.click();
+            setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); alert('Thanks for feeding the beast.'); }, 1000);
+        });
+        importBtn.addEventListener('click', ()=> importFile.click());
+        importFile.addEventListener('change', (e)=>{
+            const f = e.target.files[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = () => {
+                try{
+                    const data = JSON.parse(r.result);
+                    if (!Array.isArray(data)) throw new Error('Invalid file');
+                    // merge (so you don't accidentally wipe your garbage)
+                    const posts = loadPosts().concat(data);
+                    savePosts(posts);
+                    renderPosts('');
+                    alert('Imported posts. Hope you like clutter.');
+                }catch(err){
+                    alert('Failed to import: ' + (err.message || 'bad JSON'));
+                }
+            };
+            r.readAsText(f);
+        });
+
+        // profile editing but rude
+        profileName.addEventListener('click', ()=>{
+            const v = prompt('Your name (make it dramatic):', profileName.textContent) || profileName.textContent;
+            profileName.textContent = v;
+            profileAvatar.textContent = (v.trim()[0] || 'U').toUpperCase();
+        });
+
+        // SEARCH is intentionally disabled to be "shitty"
+        searchInput.addEventListener('input', ()=> {
+            // do nothing. it's a feature.
+            document.getElementById('status').textContent = 'Search disabled (by design)';
+        });
+
+        // Initialize sample if empty — obnoxious sample image
+        (function init(){
+            if (!localStorage.getItem(key)){
+                const svgSample = encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='1200'>
+                    <rect width='100%' height='100%' fill='#0f1720'/>
+                    <text x='50%' y='40%' fill='magenta' font-size='96' font-family='Comic Sans MS, Arial' text-anchor='middle'>THIS SITE IS TRASH</text>
+                    <text x='50%' y='60%' fill='#9aa6b2' font-size='36' font-family='Comic Sans MS, Arial' text-anchor='middle'>but your photos will be safe (locally)</text>
+                    </svg>`);
+                const dataUrl = `data:image/svg+xml;charset=utf-8,${svgSample}`;
+                savePosts([{data: dataUrl, caption: 'Welcome to the garbage gallery — drag images to add them.', time: now()}]);
+            }
+            renderPosts();
+        })();
+    </script>
+</body>
+</html>
